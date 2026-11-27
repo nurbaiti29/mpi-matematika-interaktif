@@ -2,10 +2,12 @@
 
 Media pembelajaran interaktif Matematika untuk kelas 3 SD. Materi mencakup sisi, sudut, garis sejajar, dan garis tegak lurus, dikemas sebagai petualangan "Perburuan Kunci Geometri".
 
+**Versi online:** https://nurbaiti29.github.io/mpi-matematika-interaktif/
+
 ## Cara membuka
 
-1. Klik dua kali `Buka MPI.bat`, atau buka `index.html` dengan Chrome, Edge, atau Firefox.
-2. Tidak perlu internet. Semua gambar, audio, video, dan font tersimpan di folder ini.
+1. Buka versi online di atas, atau klik dua kali `Buka MPI.bat` untuk memakai versi offline.
+2. Versi offline tidak perlu internet. Semua gambar, audio, video, dan font tersimpan di folder ini.
 3. Jika suara tidak otomatis berbunyi, klik tombol **Dengarkan** pada layar. Browser modern membatasi pemutaran audio otomatis.
 
 ## Isi media
@@ -56,7 +58,7 @@ mpi-matematika/
 
 ## Sumber aset
 
-Aset visual, audio, dan video berasal dari folder `C:\Users\user\Downloads\MPI-Matematika` yang diberikan pengguna:
+Aset visual, audio, dan video berasal dari folder materi `MPI-Matematika` yang diberikan pengguna:
 
 - `slide 2.jpg` → latar menu (diblur)
 - `slide10.jpg` → peta misi
@@ -73,3 +75,10 @@ Tampilan materi, diagram, kuis, dan sertifikat dibangun ulang dengan HTML, CSS, 
 - Navigasi memakai hash (`#menu`, `#misi1`, dan seterusnya) sehingga tombol kembali browser bekerja.
 - Efek suara dibuat dengan Web Audio API.
 - Sudah diperiksa pada lebar desktop 1440 px dan ponsel 390 px.
+
+## Publikasi GitHub Pages
+
+- Repositori: https://github.com/nurbaiti29/mpi-matematika-interaktif
+- Sumber Pages: branch `main`, folder root, dengan `.nojekyll`.
+- Situs: https://nurbaiti29.github.io/mpi-matematika-interaktif/
+- Setiap push ke `main` memicu build ulang GitHub Pages.
