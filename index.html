@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Misi Rahasia: Dunia Geometri — Media Pembelajaran Interaktif</title>
+<meta name="description" content="Media pembelajaran interaktif matematika kelas 3 SD: mengenal sisi, sudut, garis sejajar, dan garis tegak lurus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b2760'/%3E%3Ccircle cx='24' cy='24' r='10' fill='none' stroke='%23ffc533' stroke-width='6'/%3E%3Cpath d='M31 31l18 18M41 41l7-7' stroke='%23ffc533' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="bg-shapes" aria-hidden="true">
+  <span class="shape s-tri"></span>
+  <span class="shape s-sq"></span>
+  <span class="shape s-cir"></span>
+  <span class="shape s-tri two"></span>
+  <span class="shape s-sq two"></span>
+</div>
+
+<header class="hud" id="hud">
+  <button class="hud-btn" id="btnBack" type="button" aria-label="Kembali">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <a class="brand" href="#home" aria-label="Misi Rahasia, ke halaman awal">
+    <span class="brand-key" aria-hidden="true">
+      <svg viewBox="0 0 32 32"><circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14.5 14.5 26 26M21 21l4-4M17 17l4-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+    </span>
+    <span class="brand-text">Misi Rahasia<small>Dunia Geometri</small></span>
+  </a>
+  <div class="hud-stats">
+    <div class="stat" title="Kunci misi yang dikumpulkan">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11l9 9M16 16l3-3M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+      <b id="keyCount">0</b><span>/4</span>
+    </div>
+    <div class="stat" title="Bintang kuis terbaik">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z" fill="currentColor"/></svg>
+      <b id="starCount">0</b><span>/3</span>
+    </div>
+    <button class="hud-btn sound" id="btnSound" type="button" aria-label="Matikan suara" aria-pressed="true">
+      <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="screens">
+
+  <!-- ================= HOME ================= -->
+  <section class="screen home active" id="screen-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="chip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9h10M7 13h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Matematika • Kelas 3 SD
+        </span>
+        <h1><span class="line-yellow">Misi Rahasia:</span><br><span class="line-white">Dunia Geometri</span></h1>
+        <p class="hero-sub">Petualangan mengenal unsur-unsur bangun datar: sisi, sudut, garis sejajar, dan garis tegak lurus.</p>
+
+        <div class="name-row">
+          <label for="playerName">Nama Detektif</label>
+          <input id="playerName" type="text" maxlength="24" placeholder="Tulis namamu…" autocomplete="off">
+        </div>
+
+        <div class="hero-actions">
+          <button class="btn btn-green btn-big" type="button" data-go="menu">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" fill="currentColor"/></svg>
+            Mulai Petualangan
+          </button>
+          <button class="btn btn-blue" type="button" data-video="intro">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9.5l5 2.5-5 2.5z" fill="currentColor"/></svg>
+            Video Intro
+          </button>
+        </div>
+
+        <ul class="hero-facts">
+          <li><b>4</b> misi interaktif</li>
+          <li><b>3</b> video pembelajaran</li>
+          <li><b>3</b> soal kuis</li>
+          <li><b>1</b> sertifikat</li>
+        </ul>
+        <p class="micro">Kemajuan tersimpan otomatis di perangkat ini.</p>
+      </div>
+
+      <div class="hero-art">
+        <div class="glow-ring"></div>
+        <div class="portrait-card">
+          <img src="assets/img/char.jpg" alt="Karakter pemandu: detektif cilik berhijab biru">
+        </div>
+        <div class="float-badge badge-key">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11l9 9M16 16l3-3M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          Kunci Rahasia
+        </div>
+        <div class="float-badge badge-geo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18 12 4l8 14z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>
+          4 Misi
+        </div>
+        <span class="spark s1" aria-hidden="true"></span>
+        <span class="spark s2" aria-hidden="true"></span>
+        <span class="spark s3" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MENU ================= -->
+  <section class="screen" id="screen-menu">
+    <div class="page-head">
+      <span class="eyebrow">Ruang Persinggahan</span>
+      <h2>Pilih Misi Petualanganmu!</h2>
+      <p>Ke mana kita akan menjelajah hari ini?</p>
+    </div>
+
+    <div class="menu-grid">
+      <button class="menu-card" type="button" data-go="tujuan">
+        <span class="menu-icon i-book" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M10 14h18a6 6 0 0 1 6 6v32a6 6 0 0 0-6-6H10z" fill="#fff3cf" stroke="#0d2b5e" stroke-width="3"/><path d="M54 14H36a6 6 0 0 0-6 6v32a6 6 0 0 1 6-6h18z" fill="#ffe6a1" stroke="#0d2b5e" stroke-width="3"/><path d="M32 20v32" stroke="#0d2b5e" stroke-width="3"/><path d="M42 10l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.8z" fill="#ffc533" stroke="#b97400" stroke-width="1.6"/></svg>
+        </span>
+        <span class="menu-title">Tujuan Pembelajaran</span>
+        <span class="menu-sub">Kenali misi yang harus diselesaikan</span>
+        <span class="menu-progress" data-progress="tujuan">Lihat tujuan</span>
+      </button>
+
+      <button class="menu-card" type="button" data-go="map">
+        <span class="menu-icon i-shapes" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="30" y="28" width="24" height="24" rx="3" fill="#8a5cff" stroke="#0d2b5e" stroke-width="3" transform="rotate(-8 42 40)"/><path d="M22 8 36 32H8z" fill="#ff7ab8" stroke="#0d2b5e" stroke-width="3"/><rect x="6" y="40" width="22" height="14" rx="3" fill="#45d483" stroke="#0d2b5e" stroke-width="3" transform="rotate(7 17 47)"/></svg>
+        </span>
+        <span class="menu-title">Materi</span>
+        <span class="menu-sub">4 misi garis &amp; bangun datar</span>
+        <span class="menu-progress" data-progress="materi">0/4 misi</span>
+      </button>
+
+      <button class="menu-card" type="button" data-go="video">
+        <span class="menu-icon i-video" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="6" y="12" width="52" height="40" rx="7" fill="#8a5cff" stroke="#0d2b5e" stroke-width="3"/><rect x="12" y="18" width="40" height="28" rx="3" fill="#182a63"/><path d="M28 24l14 8-14 8z" fill="#ff5b5b"/><rect x="14" y="45" width="18" height="3" rx="1.5" fill="#fff"/><circle cx="39" cy="46.5" r="2.2" fill="#fff"/></svg>
+        </span>
+        <span class="menu-title">Video Pembelajaran</span>
+        <span class="menu-sub">Tonton rahasia geometri</span>
+        <span class="menu-progress" data-progress="video">0/3 video</span>
+      </button>
+
+      <button class="menu-card" type="button" data-go="kuis">
+        <span class="menu-icon i-quiz" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M8 24h48v30H8z" fill="#c78a3a" stroke="#0d2b5e" stroke-width="3"/><path d="M8 24c0-8 10-12 24-12s24 4 24 12" fill="#ffc533" stroke="#0d2b5e" stroke-width="3"/><rect x="26" y="38" width="12" height="8" rx="2" fill="#ffe6a1" stroke="#0d2b5e" stroke-width="2.4"/><text x="32" y="49" text-anchor="middle" font-size="26" font-weight="800" fill="#0d2b5e" font-family="Arial">?</text></svg>
+        </span>
+        <span class="menu-title">Kuis</span>
+        <span class="menu-sub">Uji kemampuan detektifmu</span>
+        <span class="menu-progress" data-progress="kuis">Bintang 0/3</span>
+      </button>
+    </div>
+
+    <div class="tip-bar">
+      <img src="assets/img/avatar.jpg" alt="" class="tip-avatar">
+      <p id="menuTip">Halo, Detektif! Pilih misi pertamamu. Setiap misi selesai, kamu mendapat satu kunci rahasia.</p>
+      <button class="btn btn-blue btn-sm" type="button" id="btnMenuAudio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Dengarkan
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= TUJUAN ================= -->
+  <section class="screen" id="screen-tujuan">
+    <div class="page-head">
+      <span class="eyebrow">Peta Perjalanan</span>
+      <h2>Tujuan Pembelajaran</h2>
+      <p>Misi yang harus kita selesaikan!</p>
+    </div>
+
+    <div class="objectives-layout">
+      <div class="panel objectives-panel">
+        <div class="panel-ribbon">MISI</div>
+        <ol class="objective-list">
+          <li>
+            <span class="obj-num">01</span>
+            <span class="obj-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="28" rx="4" fill="#b79cff" stroke="#4a2bb0" stroke-width="3"/><circle cx="10" cy="10" r="3.4" fill="#ffc533"/><circle cx="38" cy="10" r="3.4" fill="#ffc533"/><circle cx="10" cy="38" r="3.4" fill="#ffc533"/><circle cx="38" cy="38" r="3.4" fill="#ffc533"/></svg></span>
+            <span><b>Mengidentifikasi sisi dan sudut</b> pada bangun datar.</span>
+          </li>
+          <li>
+            <span class="obj-num">02</span>
+            <span class="obj-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 18h32M8 30h32" stroke="#7b4dff" stroke-width="4" stroke-linecap="round"/><path d="M24 18v12M24 22l-4-3M24 22l4-3M24 26l-4 3M24 26l4 3" stroke="#f59f00" stroke-width="2"/></svg></span>
+            <span><b>Menjelaskan arti garis sejajar</b> dan garis tegak lurus.</span>
+          </li>
+          <li>
+            <span class="obj-num">03</span>
+            <span class="obj-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 14h28M14 34h20" stroke="#7b4dff" stroke-width="4" stroke-linecap="round"/><path d="M38 22v18M16 22h22" stroke="#2f6bff" stroke-width="4" stroke-linecap="round"/><path d="M38 34h-6v6" fill="none" stroke="#ffc533" stroke-width="3"/></svg></span>
+            <span><b>Membedakan</b> garis sejajar dan garis tegak lurus.</span>
+          </li>
+          <li>
+            <span class="obj-num">04</span>
+            <span class="obj-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="8" y="10" width="32" height="28" rx="3" fill="#bfe0ff" stroke="#4a2bb0" stroke-width="3"/><path d="M24 10v28M8 24h32" stroke="#4a2bb0" stroke-width="3"/><circle cx="24" cy="24" r="7" fill="none" stroke="#f59f00" stroke-width="3"/><path d="M34 36l6 6" stroke="#f59f00" stroke-width="4" stroke-linecap="round"/></svg></span>
+            <span><b>Menemukan contoh</b> garis sejajar dan tegak lurus dalam kehidupan sehari-hari.</span>
+          </li>
+        </ol>
+        <p class="objective-cta">Siap menjadi detektif geometri?</p>
+        <div class="panel-actions">
+          <button class="btn btn-green" type="button" data-go="map">Buka Peta Misi
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="btn btn-blue btn-sm" type="button" id="btnTujuanAudio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Dengarkan
+          </button>
+        </div>
+      </div>
+      <aside class="objectives-art">
+        <img src="assets/img/char.jpg" alt="Karakter pemandu">
+        <div class="art-bubble">Empat misi, empat kunci. Ayo mulai!</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= MAP ================= -->
+  <section class="screen" id="screen-map">
+    <div class="page-head compact">
+      <span class="eyebrow">Peta Misi</span>
+      <h2>Perburuan Kunci Geometri</h2>
+      <p>Ketuk stasiun untuk membuka misi. Kumpulkan 4 kunci untuk membuka peti harta karun!</p>
+    </div>
+
+    <div class="map-frame">
+      <img src="assets/img/map.jpg" alt="Peta petualangan: gerbang start, tiga stasiun misi, dan peti harta karun" class="map-img">
+      <button class="hotspot" type="button" style="--x:36.5%;--y:41.8%" data-go="misi1" aria-label="Stasiun 1: Sisi">
+        <span class="hotspot-num">1</span>
+        <span class="hotspot-label">Sisi</span>
+        <span class="hotspot-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="hotspot" type="button" style="--x:54.2%;--y:41.8%" data-go="misi2" aria-label="Stasiun 2: Sejajar">
+        <span class="hotspot-num">2</span>
+        <span class="hotspot-label">Sejajar</span>
+        <span class="hotspot-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="hotspot" type="button" style="--x:70.9%;--y:35.8%" data-go="misi3" aria-label="Stasiun 3: Tegak Lurus">
+        <span class="hotspot-num">3</span>
+        <span class="hotspot-label">Tegak Lurus</span>
+        <span class="hotspot-check" aria-hidden="true">✓</span>
+      </button>
+      <button class="hotspot hotspot-chest" type="button" style="--x:90.9%;--y:48.5%" data-go="misi4" aria-label="Misi 4: Detektif Garis">
+        <span class="hotspot-num">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16v11H4z" fill="#b4782a" stroke="#5a3600" stroke-width="1.6"/><path d="M4 9c0-4 3.6-6 8-6s8 2 8 6" fill="#ffc533" stroke="#5a3600" stroke-width="1.6"/><rect x="10" y="13" width="4" height="4" rx="1" fill="#ffe9a8"/></svg>
+        </span>
+        <span class="hotspot-label">Misi 4</span>
+        <span class="hotspot-check" aria-hidden="true">✓</span>
+      </button>
+    </div>
+
+    <div class="map-strip">
+      <button class="map-step" type="button" data-go="misi1"><span class="ms-num">1</span><span><b>Kenali Sisi &amp; Sudut</b><small>Misi 1</small></span><span class="ms-state" data-state="1">Belum</span></button>
+      <button class="map-step" type="button" data-go="misi2"><span class="ms-num">2</span><span><b>Garis Sejajar</b><small>Misi 2</small></span><span class="ms-state" data-state="2">Belum</span></button>
+      <button class="map-step" type="button" data-go="misi3"><span class="ms-num">3</span><span><b>Garis Tegak Lurus</b><small>Misi 3</small></span><span class="ms-state" data-state="3">Belum</span></button>
+      <button class="map-step" type="button" data-go="misi4"><span class="ms-num">4</span><span><b>Detektif Garis</b><small>Misi 4</small></span><span class="ms-state" data-state="4">Belum</span></button>
+    </div>
+
+    <div class="map-bottom">
+      <p id="mapTip">Mulai dari Stasiun 1: kenali sisi dan sudut pada bangun datar.</p>
+      <button class="btn btn-green" type="button" data-go="kuis" id="btnGoQuiz">Coba Kuis Akhir
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= MISI 1 ================= -->
+  <section class="screen mission" id="screen-misi1">
+    <div class="mission-head">
+      <span class="mission-badge">Misi 1/4</span>
+      <h2>Kenali Sisi dan Sudut</h2>
+      <p>Rahasia pertama: mengenal bagian bangun datar.</p>
+    </div>
+    <div class="mission-grid">
+      <aside class="guide-card">
+        <img src="assets/img/char.jpg" alt="Karakter pemandu" class="guide-img">
+        <p class="bubble" id="m1Tip">Ketuk setiap sisi dan sudut pada bangun datar. Temukan semuanya!</p>
+        <button class="btn btn-blue btn-sm speak-btn" type="button" data-speak="Sisi adalah garis yang membatasi bangun datar. Sudut adalah daerah yang terbentuk dari pertemuan dua sisi.">Dengarkan</button>
+      </aside>
+
+      <div class="stage-card">
+        <div class="tabs" role="tablist" aria-label="Pilih bangun datar">
+          <button class="tab active" type="button" role="tab" aria-selected="true" data-shape="persegi">Persegi</button>
+          <button class="tab" type="button" role="tab" aria-selected="false" data-shape="segitiga">Segitiga</button>
+        </div>
+        <div class="m1-canvas">
+          <svg id="m1svg" viewBox="0 0 520 380" role="img" aria-label="Bangun datar interaktif. Ketuk sisi dan sudut."></svg>
+        </div>
+        <div class="counter-row">
+          <div class="counter"><span>Sisi ditemukan</span><b><span id="m1sideCount">0</span> / <span id="m1sideTotal">4</span></b></div>
+          <div class="counter"><span>Sudut ditemukan</span><b><span id="m1angleCount">0</span> / <span id="m1angleTotal">4</span></b></div>
+        </div>
+        <p class="stage-hint" id="m1Hint">Ketuk garis tepi untuk menemukan sisi, lalu ketuk titik sudutnya.</p>
+      </div>
+
+      <aside class="fact-card">
+        <h3><span class="fact-dot purple"></span>SISI</h3>
+        <p>Sisi adalah garis yang membatasi bangun datar.</p>
+        <h3><span class="fact-dot pink"></span>SUDUT</h3>
+        <p>Sudut adalah daerah yang terbentuk dari pertemuan dua sisi.</p>
+        <div class="mini-facts">
+          <span><b>Persegi</b> 4 sisi • 4 sudut</span>
+          <span><b>Segitiga</b> 3 sisi • 3 sudut</span>
+        </div>
+        <div class="fact-key" id="m1KeyState">Kunci misi: terkunci</div>
+      </aside>
+    </div>
+    <div class="mission-actions">
+      <button class="btn btn-green" type="button" id="m1Finish" disabled>Selesaikan Misi</button>
+    </div>
+  </section>
+
+  <!-- ================= MISI 2 ================= -->
+  <section class="screen mission" id="screen-misi2">
+    <div class="mission-head">
+      <span class="mission-badge">Misi 2/4</span>
+      <h2>Misteri Garis Sejajar</h2>
+      <p>Rahasia kedua: dua garis yang tidak bertemu.</p>
+    </div>
+    <div class="mission-grid">
+      <aside class="guide-card">
+        <img src="assets/img/char.jpg" alt="Karakter pemandu" class="guide-img">
+        <p class="bubble" id="m2Tip">Coba rentangkan garisnya. Apakah mereka bisa bertemu?</p>
+        <button class="btn btn-blue btn-sm speak-btn" type="button" data-speak="Garis sejajar adalah dua garis yang jaraknya selalu sama dan tidak akan pernah berpotongan, meskipun diperpanjang.">Dengarkan</button>
+      </aside>
+
+      <div class="stage-card">
+        <div class="m2-canvas">
+          <svg id="m2svg" viewBox="0 0 520 300" role="img" aria-label="Dua garis sejajar dengan jarak yang sama"></svg>
+        </div>
+        <label class="slider-row" for="m2range">
+          <span>Rentangkan garis</span>
+          <input id="m2range" type="range" min="0" max="100" value="35" step="1">
+          <b id="m2rangeLabel">35%</b>
+        </label>
+        <div class="stage-actions">
+          <button class="btn btn-blue btn-sm" type="button" id="m2Challenge">Tantang: pertemukan garis!</button>
+        </div>
+        <p class="stage-hint" id="m2Hint">Garis sejajar selalu berjarak sama dan tidak akan pernah berpotongan.</p>
+
+        <div class="mini-quiz">
+          <h4>Mana yang menunjukkan garis sejajar?</h4>
+          <div class="choice-row" id="m2Choices">
+            <button class="choice-card" type="button" data-answer="cross">
+              <svg viewBox="0 0 120 70"><path d="M15 55 100 15M20 15l80 40" stroke="#7b4dff" stroke-width="6" stroke-linecap="round"/></svg>
+              <span>A</span>
+            </button>
+            <button class="choice-card" type="button" data-answer="parallel">
+              <svg viewBox="0 0 120 70"><path d="M12 24h96M12 46h96" stroke="#2fbf71" stroke-width="6" stroke-linecap="round"/><path d="M60 24v22M60 28l-4-3M60 28l4-3M60 42l-4 3M60 42l4 3" stroke="#f59f00" stroke-width="2"/></svg>
+              <span>B</span>
+            </button>
+            <button class="choice-card" type="button" data-answer="perp">
+              <svg viewBox="0 0 120 70"><path d="M20 58V12M20 58h84" stroke="#2f6bff" stroke-width="6" stroke-linecap="round"/><path d="M20 46h12v12" fill="none" stroke="#f59f00" stroke-width="3"/></svg>
+              <span>C</span>
+            </button>
+          </div>
+          <p class="mini-feedback" id="m2Feedback" role="status"></p>
+        </div>
+      </div>
+
+      <aside class="fact-card">
+        <h3><span class="fact-dot purple"></span>GARIS SEJAJAR</h3>
+        <ul class="fact-list">
+          <li>Jaraknya selalu sama.</li>
+          <li>Tidak akan pernah berpotongan.</li>
+          <li>Tetap tidak bertemu meskipun diperpanjang.</li>
+        </ul>
+        <div class="example-box">
+          <span class="example-label">Contoh</span>
+          <p>Dua sisi berhadapan pada persegi panjang.</p>
+          <svg viewBox="0 0 220 90" aria-hidden="true"><rect x="20" y="18" width="180" height="54" rx="4" fill="#c9b7ff" stroke="#4a2bb0" stroke-width="3"/><path d="M20 18h180M20 72h180" stroke="#f59f00" stroke-width="7" stroke-linecap="round"/></svg>
+        </div>
+        <div class="fact-key" id="m2KeyState">Kunci misi: terkunci</div>
+      </aside>
+    </div>
+    <div class="mission-actions">
+      <button class="btn btn-green" type="button" id="m2Finish" disabled>Selesaikan Misi</button>
+    </div>
+  </section>
+
+  <!-- ================= MISI 3 ================= -->
+  <section class="screen mission" id="screen-misi3">
+    <div class="mission-head">
+      <span class="mission-badge">Misi 3/4</span>
+      <h2>Rahasia Garis Tegak Lurus</h2>
+      <p>Rahasia ketiga: dua garis membentuk sudut 90°.</p>
+    </div>
+    <div class="mission-grid">
+      <aside class="guide-card">
+        <img src="assets/img/char.jpg" alt="Karakter pemandu" class="guide-img">
+        <p class="bubble" id="m3Tip">Putar garis hingga membentuk sudut siku-siku 90°.</p>
+        <button class="btn btn-blue btn-sm speak-btn" type="button" data-speak="Garis tegak lurus adalah dua garis yang saling berpotongan dan membentuk sudut siku-siku sebesar 90 derajat.">Dengarkan</button>
+      </aside>
+
+      <div class="stage-card">
+        <div class="video-box">
+          <video id="m3Video" controls preload="metadata" poster="assets/img/poster-perp.jpg">
+            <source src="assets/video/perpendicular.mp4" type="video/mp4">
+            Browser tidak mendukung video.
+          </video>
+          <p class="video-caption">Video: Rahasia garis tegak lurus (8 detik).</p>
+        </div>
+
+        <div class="m3-lab">
+          <div class="m3-canvas">
+            <svg id="m3svg" viewBox="0 0 520 300" role="img" aria-label="Laboratorium sudut: putar garis untuk membentuk 90 derajat"></svg>
+          </div>
+          <label class="slider-row" for="m3range">
+            <span>Putar garis</span>
+            <input id="m3range" type="range" min="20" max="160" value="45" step="1">
+            <b id="m3angleLabel">45°</b>
+          </label>
+          <p class="stage-hint" id="m3Hint">Sudut siku-siku besarnya tepat 90°. Cari posisinya!</p>
+        </div>
+      </div>
+
+      <aside class="fact-card">
+        <h3><span class="fact-dot blue"></span>GARIS TEGAK LURUS</h3>
+        <ul class="fact-list">
+          <li>Dua garis saling berpotongan.</li>
+          <li>Membentuk sudut siku-siku.</li>
+          <li>Besar sudutnya 90°.</li>
+        </ul>
+        <div class="example-box">
+          <span class="example-label">Contoh</span>
+          <p>Dua sisi yang berdekatan pada persegi.</p>
+          <svg viewBox="0 0 160 120" aria-hidden="true"><rect x="25" y="20" width="110" height="80" rx="4" fill="#c9b7ff" stroke="#4a2bb0" stroke-width="3"/><path d="M25 100h110M135 100V20" stroke="#2f6bff" stroke-width="5" stroke-linecap="round"/><path d="M135 88h-12v12" fill="none" stroke="#f59f00" stroke-width="3"/></svg>
+        </div>
+        <div class="fact-key" id="m3KeyState">Kunci misi: terkunci</div>
+      </aside>
+    </div>
+    <div class="mission-actions">
+      <button class="btn btn-green" type="button" id="m3Finish" disabled>Selesaikan Misi</button>
+    </div>
+  </section>
+
+  <!-- ================= MISI 4 ================= -->
+  <section class="screen mission" id="screen-misi4">
+    <div class="mission-head">
+      <span class="mission-badge">Misi 4/4</span>
+      <h2>Detektif Garis di Sekitar Kita</h2>
+      <p>Bisakah kamu menemukan kedua jenis garis pada benda-benda ini?</p>
+    </div>
+
+    <div class="detective-top">
+      <div class="detective-guide">
+        <img src="assets/img/avatar.jpg" alt="" class="mini-char">
+        <p id="m4Tip">Amati gambar, lalu tentukan jenis garis yang ditandai. Enam benda menantimu!</p>
+      </div>
+      <div class="detective-score"><b><span id="m4score">0</span>/6</b><span>benda terpecahkan</span></div>
+    </div>
+
+    <div class="detective-grid" id="detectiveGrid"></div>
+
+    <div class="mission-actions">
+      <button class="btn btn-green" type="button" id="m4Finish" disabled>Selesaikan Misi</button>
+    </div>
+  </section>
+
+  <!-- ================= VIDEO ================= -->
+  <section class="screen" id="screen-video">
+    <div class="page-head compact">
+      <span class="eyebrow">Bioskop Geometri</span>
+      <h2>Saatnya Menonton!</h2>
+      <p>Yuk, pelajari kembali rahasia bangun datar!</p>
+    </div>
+
+    <div class="video-layout">
+      <div class="panel video-player-panel">
+        <div class="player-wrap">
+          <video id="mainVideo" controls preload="metadata" poster="assets/img/poster-intro.jpg">
+            <source src="assets/video/intro.mp4" type="video/mp4">
+            Browser tidak mendukung video.
+          </video>
+        </div>
+        <div class="player-meta">
+          <h3 id="videoTitle">Misi Rahasia: Dunia Geometri</h3>
+          <p id="videoDesc">Perkenalan petualangan mengenal unsur-unsur bangun datar.</p>
+        </div>
+      </div>
+
+      <aside class="video-playlist" aria-label="Daftar video">
+        <h3>Daftar Video</h3>
+        <button class="playlist-item active" type="button" data-video-index="0">
+          <img src="assets/img/poster-intro.jpg" alt="">
+          <span><b>Misi Rahasia</b><small>Pengantar • 8 detik</small></span>
+          <span class="watched">✓</span>
+        </button>
+        <button class="playlist-item" type="button" data-video-index="1">
+          <img src="assets/img/poster-shapes.jpg" alt="">
+          <span><b>Pintu Rahasia Terkunci</b><small>Mengamati bentuk • 8 detik</small></span>
+          <span class="watched">✓</span>
+        </button>
+        <button class="playlist-item" type="button" data-video-index="2">
+          <img src="assets/img/poster-perp.jpg" alt="">
+          <span><b>Garis Tegak Lurus</b><small>Sudut 90° • 8 detik</small></span>
+          <span class="watched">✓</span>
+        </button>
+        <div class="playlist-note">Tonton ketiga video untuk melengkapi koleksi video pembelajaran.</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ================= KUIS ================= -->
+  <section class="screen" id="screen-kuis">
+    <div class="page-head compact">
+      <span class="eyebrow">Ujian Detektif</span>
+      <h2>Kuis Geometri</h2>
+      <p>Tiga soal. Tiga bintang. Buktikan kamu detektif geometri!</p>
+    </div>
+
+    <div id="quizPlay">
+      <div class="quiz-topbar">
+        <div class="quiz-dots" id="quizDots"></div>
+        <button class="btn btn-blue btn-sm" type="button" id="btnQuizAudio">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.8 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Dengarkan Soal
+        </button>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-visual" id="quizVisual"></div>
+        <div class="quiz-body">
+          <span class="quiz-number" id="quizNumber">Soal 01</span>
+          <h3 id="quizQuestion">Berapa jumlah sisi dan sudut pada persegi?</h3>
+          <div class="answer-grid" id="quizAnswers"></div>
+          <div class="quiz-feedback" id="quizFeedback" role="status" hidden></div>
+          <div class="quiz-actions">
+            <button class="btn btn-green" type="button" id="btnNextQuestion" hidden>Soal Berikutnya
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="quizResult" class="quiz-result" hidden>
+      <div class="result-card">
+        <div class="result-stars" id="resultStars"></div>
+        <h3 id="resultTitle">Kerja bagus, Detektif!</h3>
+        <p id="resultText"></p>
+        <div class="result-stats">
+          <div><b id="resultScore">0</b><span>soal benar</span></div>
+          <div><b id="resultKeys">0</b><span>kunci terkumpul</span></div>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-green" type="button" data-go="reward">Lihat Sertifikat</button>
+          <button class="btn btn-blue" type="button" id="btnRetryQuiz">Ulangi Kuis</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= REWARD ================= -->
+  <section class="screen" id="screen-reward">
+    <div class="reward-head">
+      <span class="eyebrow">Misi Selesai</span>
+      <h2 id="rewardHeadTitle">Hebat! Kamu Detektif Geometri!</h2>
+      <p id="rewardSub">Semua kunci rahasia berhasil kamu kumpulkan.</p>
+    </div>
+
+    <div class="certificate" id="certificate">
+      <div class="cert-corner tl"></div><div class="cert-corner tr"></div>
+      <div class="cert-corner bl"></div><div class="cert-corner br"></div>
+      <div class="cert-inner">
+        <span class="cert-kicker">Sertifikat Penghargaan</span>
+        <h3>DETEKTIF GEOMETRI</h3>
+        <p class="cert-given">Diberikan kepada</p>
+        <p class="cert-name" id="certName">Detektif Cilik</p>
+        <p class="cert-desc">telah menyelesaikan petualangan <b>Misi Rahasia: Dunia Geometri</b> — mengenal sisi, sudut, garis sejajar, dan garis tegak lurus.</p>
+        <div class="cert-stats">
+          <div><b id="certMissions">0</b><span>dari 4 misi</span></div>
+          <div><b id="certScore">0</b><span>dari 3 soal</span></div>
+          <div><b id="certStars">★</b><span>peringkat bintang</span></div>
+        </div>
+        <div class="cert-footer">
+          <div><span class="cert-line"></span><small>Tanggal</small><b id="certDate">—</b></div>
+          <div class="cert-seal">
+            <svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34" fill="#ffc533" stroke="#b97400" stroke-width="4"/><path d="M40 16l6 13 14 2-10 10 3 14-13-7-13 7 3-14-10-10 14-2z" fill="#fff8e7" stroke="#b97400" stroke-width="2"/></svg>
+            <small>Lencana<br>Detektif</small>
+          </div>
+          <div><span class="cert-line"></span><small>Pemandu</small><b>Kakak Detektif</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reward-actions">
+      <button class="btn btn-green" type="button" id="btnPrint">Cetak Sertifikat
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 18H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h10v6H7z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+      <button class="btn btn-blue" type="button" data-go="map">Kembali ke Peta</button>
+      <button class="btn btn-ghost" type="button" id="btnReplay">Main Lagi</button>
+    </div>
+  </section>
+
+</main>
+
+<audio id="narration" preload="auto"></audio>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Video modal -->
+<div class="modal" id="videoModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-card video-modal-card" role="dialog" aria-modal="true" aria-label="Video intro">
+    <button class="modal-close" type="button" data-close-modal aria-label="Tutup video">×</button>
+    <video id="modalVideo" controls preload="metadata" poster="assets/img/poster-intro.jpg">
+      <source src="assets/video/intro.mp4" type="video/mp4">
+    </video>
+    <p>Misi Rahasia: Dunia Geometri — video pengantar (8 detik).</p>
+  </div>
+</div>
+
+<!-- Mission complete modal -->
+<div class="modal" id="doneModal" hidden>
+  <div class="modal-backdrop" data-close-done></div>
+  <div class="modal-card done-card" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="key-burst" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M11 11l9 9M16 16l3-3M19 19l2-2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+    <h3 id="doneTitle">Misi selesai!</h3>
+    <p id="doneText">Kamu mendapat satu kunci rahasia.</p>
+    <div class="done-key"><b id="doneKeys">1</b><span>kunci terkumpul</span></div>
+    <div class="panel-actions">
+      <button class="btn btn-green" type="button" data-close-done>Lanjut</button>
+      <button class="btn btn-blue" type="button" data-go="map" data-close-done>Kembali ke Peta</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js?v=1"></script>
+</body>
+</html>
